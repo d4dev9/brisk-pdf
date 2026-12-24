@@ -1,0 +1,17 @@
+[package]
+name = "brisk-pdf"
+version = "0.1.0"
+edition = "2021"
+description = "Lightweight PDF reader and editor in Rust (in development)"
+license = "GPL-3.0-only"
+repository = "https://github.com/d4dev9/brisk-pdf"
+readme = "README.md"
+exclude = ["assets/", ".github/"]
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+unwrap_used = "warn"
+expect_used = "warn"
+panic = "warn"
