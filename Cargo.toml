@@ -15,3 +15,11 @@ unsafe_code = "forbid"
 unwrap_used = "warn"
 expect_used = "warn"
 panic = "warn"
+
+[dependencies]
+anyhow = "1.0.105"
+eframe = "0.38.1"
+pdfium-render = "0.9.8"
+thiserror = "2.0.24"
+tracing = "0.1.45"
+tracing-subscriber = "0.3.24"
