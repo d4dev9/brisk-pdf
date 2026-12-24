@@ -1,4 +1,4 @@
-use crate::engine::{EngineDocument, EngineError, PdfEngine, RenderedPage};
+use crate::engine::{EngineDocument, EngineError, PageSize, PdfEngine, RenderedPage};
 use pdfium_render::prelude::*;
 use std::path::Path;
 
@@ -7,7 +7,6 @@ pub struct PdfiumEngine {
 }
 
 impl PdfiumEngine {
-
     pub fn new() -> Result<Self, EngineError> {
         let bindings = Pdfium::bind_to_library(Pdfium::pdfium_platform_library_name_at_path("./"))
             .or_else(|_| Pdfium::bind_to_system_library())
@@ -36,6 +35,18 @@ pub struct PdfiumDocument {
 impl EngineDocument for PdfiumDocument {
     fn page_count(&self) -> usize {
         self.document.pages().len() as usize
+    }
+
+    fn page_size(&self, index: usize) -> Result<PageSize, EngineError> {
+        let page = self
+            .document
+            .pages()
+            .get(index as i32)
+            .map_err(|e| EngineError::Render(format!("{e:?}")))?;
+        Ok(PageSize {
+            width: page.width().value,
+            height: page.height().value,
+        })
     }
 
     fn render_page(&self, index: usize, target_width: u32) -> Result<RenderedPage, EngineError> {

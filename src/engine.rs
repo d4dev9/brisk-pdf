@@ -7,6 +7,12 @@ pub struct RenderedPage {
     pub rgba: Vec<u8>,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct PageSize {
+    pub width: f32,
+    pub height: f32,
+}
+
 #[derive(Debug, thiserror::Error)]
 pub enum EngineError {
     #[error("no se pudo abrir el documento: {0}")]
@@ -25,6 +31,8 @@ pub trait PdfEngine {
 
 pub trait EngineDocument {
     fn page_count(&self) -> usize;
+
+    fn page_size(&self, index: usize) -> Result<PageSize, EngineError>;
 
     fn render_page(&self, index: usize, target_width: u32) -> Result<RenderedPage, EngineError>;
 }

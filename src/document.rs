@@ -1,4 +1,4 @@
-use crate::engine::{EngineDocument, EngineError, PdfEngine, RenderedPage};
+use crate::engine::{EngineDocument, EngineError, PageSize, PdfEngine, RenderedPage};
 use std::path::{Path, PathBuf};
 
 pub struct Document<D: EngineDocument> {
@@ -27,5 +27,12 @@ impl<D: EngineDocument> Document<D> {
             return Err(EngineError::PageOutOfRange(index));
         }
         self.inner.render_page(index, target_width)
+    }
+
+    pub fn page_size(&self, index: usize) -> Result<PageSize, EngineError> {
+        if index >= self.page_count() {
+            return Err(EngineError::PageOutOfRange(index));
+        }
+        self.inner.page_size(index)
     }
 }
