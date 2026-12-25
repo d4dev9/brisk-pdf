@@ -28,6 +28,7 @@ impl eframe::App for BriskApp {
             if view.current_page() != before {
                 self.scroll_to = Some(view.current_page());
             }
+            input::handle_zoom(&ctx, view);
         }
 
         egui::Panel::top("barra").show(ui, |ui| {
